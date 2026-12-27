@@ -51,9 +51,12 @@ class AuthController extends Controller
         return response()->noContent();
     }
 
-    public function user(Request $request): UserResource
+    /** Who is logged in? Being a guest is normal, so that answer is null and not an error. */
+    public function user(Request $request): JsonResponse
     {
-        return new UserResource($request->user());
+        $user = $request->user();
+
+        return response()->json(['data' => $user ? new UserResource($user) : null]);
     }
 
     /** A new session id after login stops an attacker from reusing an old one (session fixation). */

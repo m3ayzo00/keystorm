@@ -39,9 +39,10 @@ Route::middleware('throttle:auth')->group(function () {
     Route::post('/login', [AuthController::class, 'login']);
 });
 
+Route::get('/user', [AuthController::class, 'user']);
+
 // Customers only
 Route::middleware('auth:sanctum')->group(function () {
-    Route::get('/user', [AuthController::class, 'user']);
     Route::post('/logout', [AuthController::class, 'logout']);
     Route::post('/checkout', [OrderController::class, 'checkout'])->middleware('throttle:checkout');
     Route::get('/orders', [OrderController::class, 'index']);

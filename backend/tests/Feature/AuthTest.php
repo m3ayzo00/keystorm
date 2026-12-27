@@ -50,11 +50,12 @@ class AuthTest extends TestCase
         User::factory()->create(['email' => 'ada@example.test', 'password' => 'secret-pass-1']);
 
         $this->postJson('/api/login', ['email' => 'ADA@example.test', 'password' => 'secret-pass-1'])->assertOk();
-        $this->getJson('/api/user')->assertOk();
+        $this->getJson('/api/user')->assertOk()->assertJsonPath('data.email', 'ada@example.test');
 
         $this->postJson('/api/logout')->assertNoContent();
         $this->app['auth']->forgetGuards();
-        $this->getJson('/api/user')->assertUnauthorized();
+        $this->getJson('/api/user')->assertOk()->assertExactJson(['data' => null]);
+        $this->getJson('/api/orders')->assertUnauthorized();
     }
 
     public function test_login_does_not_reveal_which_part_is_wrong(): void
@@ -97,7 +98,6 @@ class AuthTest extends TestCase
     public static function customerOnlyRoutes(): array
     {
         return [
-            'profile' => ['GET', '/api/user'],
             'log out' => ['POST', '/api/logout'],
             'checkout' => ['POST', '/api/checkout'],
             'orders' => ['GET', '/api/orders'],
