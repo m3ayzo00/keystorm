@@ -1,0 +1,25 @@
+{
+  "name": "keystorm-artwork",
+  "private": true,
+  "type": "module",
+  "description": "Draws the demo covers and banners. Only needed when you want to change the artwork.",
+  "scripts": {
+    "draw": "node draw.mjs"
+  },
+  "devDependencies": {
+    "@fontsource/anton": "^6.0.1",
+    "@fontsource/audiowide": "^6.0.0",
+    "@fontsource/bangers": "^6.0.1",
+    "@fontsource/black-ops-one": "^6.0.1",
+    "@fontsource/cinzel": "^6.0.0",
+    "@fontsource/fredoka": "^6.0.0",
+    "@fontsource/metropolis": "^6.0.0",
+    "@fontsource/orbitron": "^6.0.0",
+    "@fontsource/oswald": "^6.0.1",
+    "@fontsource/press-start-2p": "^6.0.0",
+    "@fontsource/russo-one": "^6.0.0",
+    "@fontsource/uncial-antiqua": "^6.0.0",
+    "@playwright/test": "^1.63.0",
+    "sharp": "^0.35.6"
+  }
+}

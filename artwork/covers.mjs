@@ -1,0 +1,107 @@
+/**
+ * One line per product: slug, title lines on the cover, scene, colours and font.
+ * Colours: sky top | sky middle | sky bottom | far | mid | near | glow | accent
+ */
+const colours = {
+  neon: '#14062e #5a1273 #ff4f8b #4a1a6b #2a0f4a #12061f #ffd84d #25e6e0',
+  vice: '#1a1054 #8a2a8f #ff8a5c #6a2a7a #38195a #150a2c #ffcf70 #ff4fa3',
+  hero: '#0a1240 #23308f #e0455a #2a2f7a #1b1d52 #0b0c2a #ff8a8a #ff3148',
+  gold: '#0d0f1c #3a3222 #d9a23b #4d4226 #2b2618 #14110d #ffd97a #ffb52e',
+  blood: '#12060b #4d0f1a #d6432d #5c1d20 #330f16 #16070b #ffb37a #ff4a2e',
+  dusk: '#1a0d1c #7a2a24 #f0883a #7d3323 #4a1d1c #1d0c10 #ffd38a #ff7a3a',
+  frost: '#0a1a33 #2b5c8a #bfe3f2 #4b7ba3 #29506f #0f2438 #ffffff #8be4ff',
+  arcane: '#120a33 #3a1f86 #9a6bff #3b2a7c #251a58 #0f0a2a #e3c8ff #ffcf5a',
+  spirit: '#04181c #0f4a4d #5fd0a5 #1d5f5b #113c3d #06191b #e4ffc9 #b6ff6a',
+  silk: '#100c1f #3c2440 #c9626a #54304c #331d36 #140b1a #ffe3d1 #ff5566',
+  day: '#3aa0ff #7cc9ff #d6f2ff #7fc069 #5aa649 #2f6b34 #fff4b8 #ffdf4a',
+  grass: '#3f8fe8 #8fd0ff #ffe9b8 #7cc05c #5a9e45 #2d5a2a #fff2b0 #ff6b57',
+  paint: '#0e1526 #394a6b #e8c98a #4d5a78 #2c3650 #10162a #fff0c4 #ff6a5a',
+  wild: '#2a1a0f #8a5a24 #f2c25b #86602f #55401f #22180d #fff0b5 #7fe0b0',
+  rose: '#33204d #b0567a #ffc3a0 #8c5a86 #4d3257 #1c1026 #fff0d9 #ffa8c5',
+  ember: '#241019 #a33b34 #ffb36b #8f4a4a #54292f #1d0d13 #ffe9c2 #ffd0a0',
+  galaxy: '#05040f #141a4a #3a2a7a #4d5fc4 #2a2a6b #0b0a22 #a9d4ff #ff9a5a',
+  halo: '#04121a #0f3f4d #3aa79a #2f8a8a #1b4f57 #07191f #c4fff0 #8dff7a',
+  toy: '#0b3fbf #2f80ff #8fd8ff #6a5cff #3558e8 #0a2470 #ffe066 #33e0ff',
+  race: '#0f1233 #31418f #ff9d5c #3d4a8c #27305f #12142c #ffe2a8 #ff2e4d',
+  fiesta: '#25105c #c23a8a #ffb14a #8a3a8f #54246b #1c0d33 #fff0a8 #ffcf1f',
+  kart: '#1c5cff #58b4ff #ffe07a #48c06a #2f9a56 #176a3b #fff6b8 #ff3b3b',
+  sea: '#0b1f3d #1f5f7a #ffc46b #2d6b7f #14506a #082638 #ffe7a8 #f4e3c1',
+  tropic: '#0f7fb5 #45c4d6 #ffe9a8 #4db6a0 #19a5b8 #1f7a4d #fff6c4 #ff8f5a',
+  revolt: '#3a0f2c #d13a3f #ffc24a #a34434 #b0503e #3d1420 #fff0a8 #ff5a3a',
+  smoke: '#0b1524 #39536b #f0a45a #46596b #2f3f4f #0f1720 #ffdf9e #ff8a2e',
+  tactic: '#0a0f1c #2a3a55 #e8c04a #3b4a63 #263148 #0c111d #fff0a0 #ffc21f',
+  cobalt: '#0a0d24 #1f2f6b #5a86d9 #33478c #1f2c5c #0a0f28 #d9e8ff #ffd21f',
+  pitch: '#0a0b2e #26207a #4a3cc4 #17804f #7a5cff #100c38 #c8ff5a #c8ff3d',
+  noir: '#07090f #1f2f36 #8a9a8c #2c3f45 #1a2a30 #080d10 #ffe9b8 #ff4d3a',
+  split: '#0a1440 #7a2a9a #ff8ac4 #5a3aa8 #38246e #120a2c #a8f4ff #ff9a3a',
+  autumn: '#6a2f6b #ff8a6a #ffe0a0 #e08a4a #b8653a #6a3422 #fff4c8 #ff5a5a',
+  steam: '#0b1430 #15315c #0a1026 #0d2a57 #14407f #0a1a38 #58b4ff #2a62d6',
+  play: '#0a0f3d #1a2a8f #0a0f3d #1a1f7a #2437b8 #0b1048 #6ab0ff #3a55ff',
+  green: '#062014 #0f5a30 #06180f #0c5a2c #13803e #06200f #9dff8a #1fb455',
+  red: '#2b0510 #8f1428 #22040c #7a0f22 #b51d35 #2e0612 #ff9a8a #f0304a',
+  violet: '#160a3d #4a1fa8 #160a3d #3a1a8f #6a34d9 #1c0d4d #7fe3ff #a04dff',
+}
+
+const list = [
+  ['minecraft-java-and-bedrock-edition', 'MINE|CRAFT', 'blocks', 'day', 'Press Start 2P'],
+  ['cyberpunk-2077', 'CYBERPUNK|2077', 'city', 'neon', 'Orbitron'],
+  ['elden-ring', 'ELDEN|RING', 'mountains', 'gold', 'Cinzel'],
+  ['baldurs-gate-3', 'BALDUR’S|GATE 3', 'castle', 'blood', 'Cinzel'],
+  ['red-dead-redemption-2', 'RED DEAD|REDEMPTION|2', 'mountains', 'dusk', 'Anton'],
+  ['the-witcher-3-wild-hunt', 'THE WITCHER 3|WILD HUNT', 'mountains', 'frost', 'Uncial Antiqua'],
+  ['stardew-valley', 'Stardew|Valley', 'farm', 'grass', 'Fredoka'],
+  ['hades-ii', 'HADES II', 'inferno', 'spirit', 'Cinzel'],
+  ['clair-obscur-expedition-33', 'CLAIR OBSCUR|EXPEDITION|33', 'castle', 'paint', 'Cinzel'],
+  ['monster-hunter-wilds', 'MONSTER|HUNTER|WILDS', 'mountains', 'wild', 'Oswald'],
+  ['counter-strike-2-prime-status', 'COUNTER-|STRIKE 2|PRIME', 'battlefield', 'tactic', 'Oswald'],
+  ['steam-gift-card-20-eur', 'Steam|Gift Card', 'card', 'steam', 'Metropolis', '€20'],
+  ['steam-gift-card-50-eur', 'Steam|Gift Card', 'card', 'steam', 'Metropolis', '€50'],
+  ['god-of-war-ragnarok', 'GOD OF WAR|RAGNARÖK', 'mountains', 'cobalt', 'Cinzel'],
+  ['marvels-spider-man-2', 'SPIDER-|MAN 2', 'city', 'hero', 'Bangers'],
+  ['ghost-of-yotei', 'GHOST|OF YŌTEI', 'japan', 'ember', 'Metropolis'],
+  ['gran-turismo-7', 'GRAN|TURISMO 7', 'road', 'race', 'Russo One'],
+  ['astro-bot', 'ASTRO|BOT', 'toys', 'toy', 'Fredoka'],
+  ['playstation-plus-essential-12-months', 'PlayStation Plus|Essential', 'pass', 'play', 'Metropolis', '12'],
+  ['playstation-store-gift-card-50-eur', 'PlayStation|Gift Card', 'card', 'play', 'Metropolis', '€50'],
+  ['forza-horizon-5', 'FORZA|HORIZON 5', 'road', 'fiesta', 'Russo One'],
+  ['starfield', 'STARFIELD', 'space', 'galaxy', 'Orbitron'],
+  ['halo-infinite', 'HALO|INFINITE', 'space', 'halo', 'Audiowide'],
+  ['sea-of-thieves', 'SEA OF|THIEVES', 'sea', 'sea', 'Uncial Antiqua'],
+  ['doom-the-dark-ages', 'DOOM|THE DARK AGES', 'inferno', 'blood', 'Black Ops One'],
+  ['xbox-game-pass-ultimate-3-months', 'Xbox Game Pass|Ultimate', 'pass', 'green', 'Metropolis', '3'],
+  ['xbox-gift-card-25-eur', 'Xbox|Gift Card', 'card', 'green', 'Metropolis', '€25'],
+  ['the-legend-of-zelda-tears-of-the-kingdom', 'THE LEGEND|OF ZELDA', 'castle', 'spirit', 'Cinzel'],
+  ['mario-kart-8-deluxe', 'MARIO|KART 8|DELUXE', 'road', 'kart', 'Bangers'],
+  ['animal-crossing-new-horizons', 'Animal|Crossing', 'island', 'tropic', 'Fredoka'],
+  ['donkey-kong-bananza', 'DONKEY|KONG|BANANZA', 'island', 'fiesta', 'Bangers'],
+  ['nintendo-switch-online-12-months', 'Switch|Online', 'pass', 'red', 'Metropolis', '12'],
+  ['nintendo-eshop-card-25-eur', 'Nintendo|eShop Card', 'card', 'red', 'Metropolis', '€25'],
+  ['alan-wake-2', 'ALAN|WAKE 2', 'forest', 'noir', 'Oswald'],
+  ['hollow-knight-silksong', 'HOLLOW KNIGHT|SILKSONG', 'forest', 'silk', 'Cinzel'],
+  ['kingdom-come-deliverance-ii', 'KINGDOM COME|DELIVERANCE II', 'castle', 'gold', 'Uncial Antiqua'],
+  ['fortnite-2800-v-bucks', 'Fortnite|V-Bucks', 'card', 'violet', 'Metropolis', '2,800'],
+  ['red-dead-online', 'RED DEAD|ONLINE', 'mountains', 'vice', 'Anton'],
+  ['ea-sports-fc-26', 'FC 26', 'stadium', 'pitch', 'Metropolis'],
+  ['battlefield-6', 'BATTLEFIELD|6', 'battlefield', 'smoke', 'Oswald'],
+  ['split-fiction', 'SPLIT|FICTION', 'space', 'split', 'Audiowide'],
+  ['the-sims-4-seasons', 'The Sims 4|Seasons', 'farm', 'autumn', 'Fredoka'],
+  ['assassins-creed-shadows', 'ASSASSIN’S|CREED|SHADOWS', 'japan', 'rose', 'Cinzel'],
+  ['anno-117-pax-romana', 'ANNO 117|PAX ROMANA', 'rome', 'tropic', 'Cinzel'],
+  ['far-cry-6', 'FAR CRY 6', 'island', 'revolt', 'Anton'],
+  ['rainbow-six-siege-operator-edition', 'RAINBOW SIX|SIEGE', 'battlefield', 'cobalt', 'Black Ops One'],
+]
+
+const toPalette = (name) => {
+  const [top, middle, bottom, far, mid, near, glow, accent] = colours[name].split(' ')
+  return { sky: [top, middle, bottom], far, mid, near, glow, accent }
+}
+
+export const covers = list.map(([slug, title, scene, palette, font, value]) => ({ slug, lines: title.split('|'), scene, palette: toPalette(palette), font, value }))
+
+/** Wide pictures without text: the homepage writes the banner text from the database. */
+export const banners = [
+  { slug: 'winter-deals', scene: 'castle', palette: toPalette('arcane') },
+  { slug: 'racing-season', scene: 'road', palette: toPalette('fiesta') },
+  { slug: 'gift-cards', scene: 'city', palette: toPalette('neon') },
+  { slug: 'new-worlds', scene: 'japan', palette: toPalette('ember') },
+]
