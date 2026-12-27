@@ -1,6 +1,16 @@
 # Deployment
 
-**Status on 27 December 2026: prepared, not deployed.** It needs accounts that only the project owner can create.
+**Status on 27 December 2026: online at <https://keystorm-ten.vercel.app>.**
+
+| Checked on the live website | Result |
+|---|---|
+| Complete purchase in a real browser: search, seller, registration, declined and successful payment, key, order history, new login | Passed |
+| The same payment sent twice | One order |
+| Orders and keys after the API was replaced by a new version | Still there after a new login, with the same key |
+| Migrations and demo data | 46 products, 209 offers and 1,744 keys |
+| HTTPS | `http://` is redirected, the cookies are `Secure` and the session cookie is `HttpOnly` |
+| A stranger opens an order | Refused (401) |
+| Tables open to other database roles | None |
 
 ```
 Browser ──> Vercel (storefront) ──/api, /sanctum, /media──> Render (Laravel in Docker) ──> Supabase (PostgreSQL)
@@ -22,13 +32,13 @@ Render also has a free PostgreSQL, but it is removed after 30 days. That is why 
 
 ## Before you deploy
 
-Read [SECURITY.md](../SECURITY.md) first. The assignment asks for an independent security review before the website goes public, and that has not happened yet.
+Read [SECURITY.md](../SECURITY.md) first. The assignment asks for an independent security review before the website goes public. The project owner decided to go online first, so that review is still open.
 
 ## Steps
 
-1. **Supabase:** create a project in Frankfurt (`eu-central-1`) and let it generate the password. Switch the **Data API** off, this shop does not use it. Click *Connect* and copy the address of the **Session pooler**. The "direct connection" does not work, because it needs IPv6 and Render has no outgoing IPv6.
+1. **Supabase:** create a project in Frankfurt (`eu-central-1`) and let it generate the password. Switch the **Data API** off, this shop does not use it. Click *Connect*, choose **Session pooler** and copy the host and the user name to `render.yaml`. The "direct connection" does not work, because it needs IPv6 and Render has no outgoing IPv6.
 2. **Vercel:** create a project from this repository with `frontend` as the root directory. If its address is not `https://keystorm-ten.vercel.app`, change `FRONTEND_URL` in `render.yaml`.
-3. **Render:** choose *New > Blueprint* and this repository. It reads `render.yaml` and asks for one secret, `DB_URL`: the Supabase address with the password in it. Render makes the `APP_KEY` itself. Do not change it later, because without it the demo keys cannot be read any more. If the address of the API is not `https://keystorm-api-lr4s.onrender.com`, change it in `frontend/vercel.json`.
+3. **Render:** choose *New > Blueprint* and this repository. It reads `render.yaml` and asks for one secret, `DB_PASSWORD`: the password of the Supabase database. Render makes the `APP_KEY` itself. Do not change it later, because without it the demo keys cannot be read any more. If the address of the API is not `https://keystorm-api-lr4s.onrender.com`, change it in `frontend/vercel.json`.
 4. **GitHub secrets**, only for automatic deployments of the storefront: `VERCEL_TOKEN`, `VERCEL_ORG_ID`, `VERCEL_PROJECT_ID`.
 5. **Check it:** open the website, register, buy something, look at the order and log out.
 

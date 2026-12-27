@@ -24,6 +24,7 @@ Install the project first, see [README.md](README.md). The tests need the databa
 | Storefront types, lint and build | `frontend` | `npm run typecheck`, `npm run lint`, `npm run build` |
 | Browser tests, first time | `e2e` | `npm install`, then `npx playwright install chromium` |
 | Browser tests | `e2e` | `npm test` |
+| Journey on the public website | `e2e` | `LIVE_URL=https://keystorm-ten.vercel.app npm run test:live` (makes one demo account and order there) |
 
 On Windows, run the browser tests in WSL, because PHP's test server only handles several requests at once on Linux and macOS.
 
@@ -39,7 +40,7 @@ Last complete run: 27 December 2026.
 | Pint, PHPStan, TypeScript, ESLint, production build | No errors |
 | `composer audit`, `npm audit` | No known problems |
 | GitHub Actions | See the *Actions* page of the repository for every run. The first run failed on one storefront test, see below |
-| Tests on the public website | **Not possible yet**, it is not deployed |
+| Complete purchase on the public website | **1 of 1 passed** in Chromium. More checks are in [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) |
 
 The complete output with every test name is in [docs/TEST_RESULTS.md](docs/TEST_RESULTS.md).
 
@@ -87,7 +88,6 @@ To be done by a person:
 - [ ] Walk through the shop with a real phone
 - [ ] Use it with a screen reader
 - [ ] Try Safari and Firefox
-- [ ] Repeat the journey on the public website after deployment
 
 ## Known limitations
 

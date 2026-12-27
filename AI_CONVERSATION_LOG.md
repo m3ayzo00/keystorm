@@ -1343,3 +1343,465 @@ Putting the project on GitHub and finishing the hand-in documents
 ✱ Replace the summary in the AI log with the real messages, word for word
 ○ Read it all once more and push
 ```
+
+## 18:31:32 · hamza
+
+*Project chat*
+
+```text
+Deployment
+Deploy the completed application using suitable free-tier hosting services. use Vercel + Render + Supabase
+The final application must have a publicly accessible URL.
+Deployment requirements
+
+* Frontend deployment.
+* Backend deployment.
+* Persistent database.
+* Production environment variables.
+* Database migrations.
+* Demonstration data.
+* HTTPS.
+* Correct API configuration.
+* Working authentication.
+* Working checkout.
+* Working order history.
+
+Verify the deployed application end-to-end.
+Confirm that data persists correctly.
+If deployment requires my credentials or approval, provide clear instructions instead of claiming deployment is complete.
+Do not invent deployment URLs.
+```
+
+## 18:31:46 · Claude
+
+*Project chat*
+
+```text
+I'll deploy Keystorm on Vercel, Render and Supabase. Vercel and Render are already connected, and connecting Supabase lets me set up the database for you. Your brief also requires an independent security review before the app goes public, and that is still open.
+```
+
+## 18:31:59 · Claude, checklist
+
+*Marketplace thread*
+
+```text
+Documents, then putting the shop online with Vercel, Render and Supabase
+
+✓ Fix the logout mistake that GitHub's checks found
+✓ README with all 21 points, three diagrams and a code tour for your interview
+✓ AI log with the real messages, word for word
+✱ Push the documents and finish the automatic checks
+✱ Change the hosting plan from Neon to Supabase, and check your Vercel and Render accounts
+○ Put the database and API online
+○ Put the website online
+○ Test the public website: account, checkout, orders, and data that stays after a restart
+```
+
+## 18:32:41 · Claude, question with options
+
+*Marketplace thread*
+
+```text
+Put the shop online now, before someone else has reviewed its security?
+
+1. Yes, put it online now (recommended)
+   The shop goes public with demo data only, and SECURITY.md keeps saying that the independent review is still open.
+2. Wait for a review first
+   I prepare everything, but the shop stays offline until another person has checked it and you tell me.
+
+Your brief asks for an independent review before deployment. I know of no critical problem, and the shop has no real payments or keys.
+```
+
+## 18:32:44 · Claude
+
+*Project chat*
+
+```text
+Before Keystorm goes public, I need your call on the independent security review, because your brief asks for one and only my own checks have been done so far.
+```
+
+## 18:33:34 · hamza, chose an option
+
+*Marketplace thread*
+
+```text
+Yes, put it online now
+```
+
+## 18:35:06 · Claude, checklist
+
+*Marketplace thread*
+
+```text
+Documents, then putting the shop online with Vercel, Render and Supabase
+
+✓ Fix the logout mistake; all of GitHub's checks passed after that
+✓ README with all 21 points, three diagrams and a code tour for your interview
+✓ AI log with the real messages, word for word
+✓ Change the hosting plan from Neon to Supabase, and close the database tables to outsiders
+✱ Push, and write down the steps that need your accounts
+○ Put the database and API online
+○ Put the website online
+○ Test the public website: account, checkout, orders, and data that stays after a restart
+```
+
+## 18:35:28 · Claude
+
+*Marketplace thread*
+
+```text
+I need three things from you before the shop can go online, because they need your logins. Nothing is online yet.
+
+1. **Vercel:** open [the project's Git settings](https://vercel.com/hamdoun/keystorm/settings/git) and connect GitHub with `m3ayzo00/keystorm`. I already created the project there.
+2. **Supabase:** create [a new free project](https://supabase.com/dashboard/new) in Frankfurt.
+   - Generate the password and save it.
+   - Switch the Data API off if you see that option.
+   - Then click **Connect**, choose **Session pooler** and copy the address. Replace the password placeholder in it with your password.
+3. **Render:** open [New Blueprint](https://dashboard.render.com/blueprint/new), connect GitHub and choose `keystorm`. Paste the Supabase address as `DB_URL` and click **Apply**. It must say the **free** plan.
+
+Paste that address only into Render, never here, because it contains your password. Write "done" when all three are ready. Then I'll put the website online and test it from start to finish.
+
+[Your repository](https://github.com/m3ayzo00/keystorm) now has the full README, a [code tour for your interview](https://github.com/m3ayzo00/keystorm/blob/main/docs/CODE_TOUR.md) and the [real AI conversation](https://github.com/m3ayzo00/keystorm/blob/main/AI_CONVERSATION_LOG.md). The log has every message, but not my commands and their output. The file explains how you can try to export those.
+
+The repository is private and under `m3ayzo00`, not `hamzahamdoun-dev`, so Eneba can't open it until you invite them or make it public.
+```
+
+## 18:35:33 · Claude
+
+*Project chat*
+
+```text
+[The repository](https://github.com/m3ayzo00/keystorm) now has the full README, an interview code tour and the real AI conversation. The log has every message, but not my commands and their output.
+
+The shop isn't online yet. One step needs your logins:
+
+1. Open [your Supabase database](https://supabase.com/dashboard/project/vzvrcbcygdthonfleabn?showConnect=true&method=session), click **Reset database password**, generate one and copy it.
+2. In the same window, choose **Session pooler**, copy the address and put your password in it.
+3. Open [the prepared setup in Render](https://dashboard.render.com/blueprint/exs-dcojv3vb9u1s73f5u2c0/sync/exe-dcojv47b9u1s73f5u2v0), paste the address as `DB_URL` and approve it.
+
+Paste the address only into Render, never here, because it contains your password. Tell me when it's done, and I'll connect the website and test it.
+
+_Edited: replaced the earlier three setup steps, because the Vercel, Supabase and Render projects are now prepared, and removed the note that the repository is private._
+```
+
+## 18:35:48 · Claude, checklist
+
+*Marketplace thread*
+
+```text
+Documents, then putting the shop online with Vercel, Render and Supabase
+
+✓ Fix the logout mistake; all of GitHub's checks passed after that
+✓ README with all 21 points, three diagrams and a code tour for your interview
+✓ AI log with the real messages, word for word
+✓ Change the hosting plan from Neon to Supabase, and close the database tables to outsiders
+✓ Push everything to GitHub
+✱ Update the copy on your Desktop and watch GitHub's checks
+○ Put the website online, once the database and API are set up
+○ Test the public website: account, checkout, orders, and data that stays after a restart
+```
+
+## 18:38:29 · Claude, checklist
+
+*Marketplace thread*
+
+```text
+Documents, then putting the shop online with Vercel, Render and Supabase
+
+✓ Fix the logout mistake; all of GitHub's checks passed after that
+✓ README with all 21 points, three diagrams and a code tour for your interview
+✓ AI log with the real messages, word for word
+✓ Change the hosting plan from Neon to Supabase, and close the database tables to outsiders
+✓ Push everything to GitHub and update the copy on your Desktop
+✱ GitHub's checks for the newest version: backend, storefront and Docker image passed, browser tests are running
+○ Put the website online, once the database and API are set up
+○ Test the public website: account, checkout, orders, and data that stays after a restart
+```
+
+## 18:40:32 · hamza
+
+*Marketplace thread*
+
+```text
+is public now
+```
+
+## 18:40:35 · Claude
+
+*Marketplace thread*
+
+```text
+I'll check that the repository is public, then see how much of the hosting I can now set up myself.
+```
+
+## 18:41:22 · Claude
+
+*Marketplace thread*
+
+```text
+Only one thing is left for you, and it takes about two minutes. Because the repository is public, I could do the rest of the setup myself. All of GitHub's checks passed too.
+
+1. Open [your new Supabase database](https://supabase.com/dashboard/project/vzvrcbcygdthonfleabn?showConnect=true&method=session). Click **Reset database password**, generate one and copy it.
+2. In the same window choose **Session pooler** and copy the address. Put your password where it says `[YOUR-PASSWORD]`.
+3. Open [the prepared setup in Render](https://dashboard.render.com/blueprint/exs-dcojv3vb9u1s73f5u2c0/sync/exe-dcojv47b9u1s73f5u2v0), paste the address as `DB_URL` and approve it. It uses the free plan.
+
+Paste the address only into Render, not here. Write "done" afterwards, and I'll connect the website and test everything. The shop doesn't work online until then.
+
+These steps replace my earlier list.
+```
+
+## 18:41:24 · Claude, edited an earlier message
+
+*Marketplace thread*
+
+```text
+The message of 18:35:28 now reads:
+
+[Your repository](https://github.com/m3ayzo00/keystorm) now has the full README, a [code tour for your interview](https://github.com/m3ayzo00/keystorm/blob/main/docs/CODE_TOUR.md) and the [real AI conversation](https://github.com/m3ayzo00/keystorm/blob/main/AI_CONVERSATION_LOG.md). The log has every message, but not my commands and their output. The file explains how you can try to export those.
+
+The repository is under `m3ayzo00`, not `hamzahamdoun-dev`.
+
+_Edited: removed the three setup steps for Vercel, Supabase and Render, because newer and shorter steps below replace them, and the note that the repository is private._
+```
+
+## 18:41:27 · Claude, checklist
+
+*Marketplace thread*
+
+```text
+Putting the shop online with Vercel, Render and Supabase
+
+✓ All of GitHub's checks passed for the newest version
+✓ Create the database at Supabase (Frankfurt, free)
+✓ Prepare the API at Render (Frankfurt, free)
+✱ Build the website at Vercel
+○ Connect the website to the API, once the database address is in Render
+○ Test the public website: account, checkout, orders, and data that stays after a restart
+○ Add the address and the newest messages to the documents
+```
+
+## 18:41:56 · Claude
+
+*Marketplace thread*
+
+```text
+You'll also see a card asking to allow two addresses, the public website and its API. I need them so that I can run the complete purchase test on the real website.
+```
+
+## 18:42:47 · Claude, checklist
+
+*Marketplace thread*
+
+```text
+Putting the shop online with Vercel, Render and Supabase
+
+✓ All of GitHub's checks passed for the newest version
+✓ Create the database at Supabase (Frankfurt, free)
+✱ Build and start the API at Render (Frankfurt, free)
+✱ Build the website at Vercel with the address of the API
+○ Test the public website: account, checkout, orders, and data that stays after a restart
+○ Add the address and the newest messages to the documents
+```
+
+## 18:44:16 · Claude
+
+*Marketplace thread*
+
+```text
+The API is built at Render, but it can't start yet, because it didn't receive the database address. `DB_URL` is probably still empty there.
+
+1. In [Supabase](https://supabase.com/dashboard/project/vzvrcbcygdthonfleabn?showConnect=true&method=session), click **Reset database password** and copy the new password. Then copy the **Session pooler** address and put the password in it, without the square brackets.
+2. Open [the environment settings in Render](https://dashboard.render.com/web/srv-dcojvtcipgvc73fonhqg/env). Add or change `DB_URL`, paste the address and choose **Save and deploy**.
+
+Render then starts it again by itself. Write "done" here when you have saved it.
+```
+
+## 18:45:17 · Claude, checklist
+
+*Marketplace thread*
+
+```text
+Putting the shop online with Vercel, Render and Supabase
+
+✓ All of GitHub's checks passed for the newest version
+✓ Create the database at Supabase (Frankfurt, free)
+✓ Build the API at Render (Frankfurt, free)
+✱ Start the API: it can't reach the database until it has the address
+✱ Build the website at Vercel with the address of the API
+○ Test the public website: account, checkout, orders, and data that stays after a restart
+○ Add the address and the newest messages to the documents
+```
+
+## 19:09:36 · hamza
+
+*Project chat*
+
+```text
+We can replace supabase with firebase
+```
+
+## 19:09:44 · Claude
+
+*Project chat*
+
+```text
+I'd stay with Supabase. Firebase's main databases aren't relational, so orders, stock and key delivery would need rewriting, and your own brief rules Firebase out as the backend.
+
+The database is already created. The API just can't start until it has the database address:
+
+1. In [Supabase](https://supabase.com/dashboard/project/vzvrcbcygdthonfleabn?showConnect=true&method=session), reset the database password. Copy the **Session pooler** address and put the password in it, without the square brackets.
+2. In [Render's environment settings](https://dashboard.render.com/web/srv-dcojvtcipgvc73fonhqg/env), save that address as `DB_URL`. Don't paste it here.
+
+If that step is the problem, I can use Render's own free database instead, with no address for you to copy. The catch is that it expires after 30 days. Do you want to switch to that, or keep Supabase?
+```
+
+## 19:19:03 · hamza
+
+*Project chat*
+
+```text
+Retry
+```
+
+## 19:19:08 · Claude
+
+*Project chat*
+
+```text
+I'm retrying the API start with Supabase. It will only work if the database address is now saved as `DB_URL` in Render.
+```
+
+## 19:19:38 · Claude
+
+*Marketplace thread*
+
+```text
+I tried again, but `DB_URL` was never saved in Render, so the API still has no database to connect to. I'm keeping Supabase, and I've made your part smaller: I filled in the address myself, so only the password is missing.
+
+1. In [Supabase's database settings](https://supabase.com/dashboard/project/vzvrcbcygdthonfleabn/database/settings), click **Reset database password**, generate one, copy it and confirm.
+2. In [Render's environment settings](https://dashboard.render.com/web/srv-dcojvtcipgvc73fonhqg/env), click **Edit**, add the key `DB_PASSWORD`, paste only the password as its value, and choose **Save, rebuild, and deploy**.
+
+Don't paste the password here. You no longer need `DB_URL`. Write "done" when it's saved, and I'll check it and run the tests.
+```
+
+## 19:19:41 · Claude
+
+*Project chat*
+
+```text
+The retry failed because `DB_URL` was never saved in Render. I've now filled in the database address myself, so only the password is missing:
+
+1. In [Supabase's database settings](https://supabase.com/dashboard/project/vzvrcbcygdthonfleabn/database/settings), click **Reset database password**, generate one, copy it and confirm.
+2. In [Render's environment settings](https://dashboard.render.com/web/srv-dcojvtcipgvc73fonhqg/env), click **Edit** and add the key `DB_PASSWORD` with only the password as its value. Then choose **Save, rebuild, and deploy**.
+
+You no longer need `DB_URL`. Don't paste the password here. Tell me when it's saved, and I'll test the shop online.
+```
+
+## 19:20:51 · hamza
+
+*Project chat*
+
+```text
+How to do the solve this ?
+```
+
+## 19:20:56 · Claude
+
+*Project chat*
+
+```text
+You're copying one password from Supabase to Render. It works on your phone's browser, but it's easier on your computer.
+
+**Get the password**
+1. Open [Supabase's database settings](https://supabase.com/dashboard/project/vzvrcbcygdthonfleabn/database/settings) and sign in.
+2. Find **Reset database password** and tap it.
+3. Generate a password, copy it, then confirm the reset.
+
+**Give it to Render**
+1. Open [Render's environment settings](https://dashboard.render.com/web/srv-dcojvtcipgvc73fonhqg/env) and sign in.
+2. Tap **Edit** and add a new variable.
+3. In the key field, type `DB_PASSWORD`.
+4. In the value field, paste the password and nothing else.
+5. Choose **Save, rebuild, and deploy**.
+
+Then write "done" here and I'll do the rest. If you get stuck, tell me which step and what you see. If you send a screenshot, make sure the password isn't visible.
+```
+
+## 19:21:28 · Claude, checklist
+
+*Marketplace thread*
+
+```text
+Putting the shop online with Vercel, Render and Supabase
+
+✓ All of GitHub's checks passed for the newest version
+✓ Create the database at Supabase (Frankfurt, free)
+✓ Build the API at Render (Frankfurt, free)
+✓ Fill in the database address at Render; it finds the database and now only asks for the password
+✓ Build the website at Vercel with the address of the API
+○ Start the API and fill the database, once the password is saved in Render
+○ Test the public website: account, checkout, orders, and data that stays after a restart
+○ Add the address and the newest messages to the documents
+```
+
+## 19:23:29 · hamza
+
+*Project chat*
+
+```text
+Done
+```
+
+## 19:23:33 · Claude
+
+*Project chat*
+
+```text
+Thanks. I'll check that the API starts with the database, then test the shop online.
+```
+
+## 19:23:43 · Claude, checklist
+
+*Marketplace thread*
+
+```text
+Putting the shop online with Vercel, Render and Supabase
+
+✓ All of GitHub's checks passed for the newest version
+✓ Create the database at Supabase (Frankfurt, free)
+✓ Build the API at Render (Frankfurt, free)
+✓ Build the website at Vercel with the address of the API
+✓ Start the API and create the tables; every table is closed to outsiders
+✱ Test the public website: account, checkout, orders, and data that stays after a restart
+○ Add the address and the newest messages to the documents
+```
+
+## 19:25:08 · hamza
+
+*Project chat*
+
+```text
+??
+```
+
+## 19:25:13 · Claude
+
+*Project chat*
+
+```text
+Your password worked. The API is running and connected to the database, and the website is built. I'm now testing sign-up, checkout and orders on the live site, and nothing is needed from you right now.
+```
+
+## 19:25:47 · Claude
+
+*Marketplace thread*
+
+```text
+Your shop is online: **https://keystorm-ten.vercel.app**
+
+I ran the complete purchase on the public website and it passed: search, choosing a seller, creating an account, a declined and a successful payment, the demo key, order history, and logging in again.
+
+I'm now restarting the API to confirm that orders stay saved, and adding the address to your documents. You don't need to do anything.
+
+After 15 quiet minutes the free API goes to sleep, so the first visit can take about a minute. Open the site shortly before you show it to anyone.
+```

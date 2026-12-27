@@ -4,7 +4,7 @@ A demo marketplace for digital game keys, inspired by [Eneba.com](https://www.en
 
 > This is not a real shop and it is not connected to Eneba. No real money, cards or activation keys are used.
 
-**Live website:** not deployed yet, see [Deployment](#deployment).
+**Live website:** <https://keystorm-ten.vercel.app>. The free API sleeps after 15 quiet minutes, so the first visit can take about a minute.
 
 **Contents:** [Objectives](#objectives) · [Features](#features) · [Screenshots](#screenshots) · [Technology](#technology) · [Architecture](#architecture) · [Purchase flow](#purchase-flow) · [Database](#database) · [API](#api) · [Installation](#installation) · [Configuration](#configuration) · [Migrations and demo data](#migrations-and-demo-data) · [Running](#running) · [Tests](#tests) · [Deployment](#deployment) · [Design decisions](#design-decisions) · [Security and privacy](#security-and-privacy) · [Limitations](#limitations) · [Future improvements](#future-improvements) · [Use of AI](#use-of-ai) · [Credits](#credits)
 
@@ -242,7 +242,7 @@ On your own computer you can log in with `demo@keystorm.test` and `demo-pass-202
 
 ## Deployment
 
-Planned: the storefront on Vercel, the API on Render and the database at Supabase, all on free plans. The files are ready and [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) has the steps and the limits of each service. **It is not online yet.**
+The shop is online at <https://keystorm-ten.vercel.app>: the storefront on Vercel, the API on Render and the database at Supabase, all on free plans. [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) has the steps, the limits of each service and what was checked on the live website.
 
 ## Design decisions
 

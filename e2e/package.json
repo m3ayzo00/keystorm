@@ -4,6 +4,7 @@
   "type": "module",
   "scripts": {
     "test": "playwright test",
+    "test:live": "playwright test journey --project=desktop",
     "report": "playwright show-report"
   },
   "devDependencies": {

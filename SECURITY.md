@@ -69,7 +69,8 @@ A self-check is not an independent review, because the author easily misses thei
 ## Outstanding security concerns
 
 1. The assignment asks for an independent review before deployment. It is still open. On 27 December 2026 the project owner decided to put the demo online without waiting for it, because it only has fictional products, payments and keys.
-2. The production settings (HTTPS, cookies, headers, limits behind the proxies) can only be checked on the real website.
+2. HTTPS, secure cookies, security headers, closed tables and refused strangers were checked on the live website. The request limits were not tested there.
+3. Supabase's own check advises moving the two search extensions out of the `public` schema. That is not done, because the public role cannot read any table here.
 
 No critical problem is known at this moment. That does not prove that there is none.
 

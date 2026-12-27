@@ -17,8 +17,13 @@ services:
       - { key: APP_KEY, generateValue: true }
       - { key: FRONTEND_URL, value: https://keystorm-ten.vercel.app }
       # "sync: false" means: Render asks for the value, it is never stored in the repository.
-      - { key: DB_URL, sync: false }
+      - { key: DB_PASSWORD, sync: false }
       - { key: DB_CONNECTION, value: pgsql }
+      # Supabase's "session pooler". The direct address needs IPv6, which Render does not have.
+      - { key: DB_HOST, value: aws-0-eu-central-1.pooler.supabase.com }
+      - { key: DB_PORT, value: '5432' }
+      - { key: DB_DATABASE, value: postgres }
+      - { key: DB_USERNAME, value: postgres.vzvrcbcygdthonfleabn }
       - { key: DB_SSLMODE, value: require }
       - { key: TRUSTED_PROXIES, value: '*' }
       - { key: SESSION_DRIVER, value: database }
