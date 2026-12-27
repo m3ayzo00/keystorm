@@ -22,7 +22,7 @@ Keystorm is a demonstration. It has **not** been checked by an independent secur
 
 ## Security assumptions
 
-- Vercel, Render and Neon protect their own systems and their accounts have strong passwords with two-step login.
+- Vercel, Render and Supabase protect their own systems and their accounts have strong passwords with two-step login.
 - `APP_KEY` stays secret. Somebody who has it and the database can read the demo keys.
 - The Laravel and npm packages are trustworthy. The automatic checks look for known problems.
 - The visitor's device and browser are not infected.
@@ -39,6 +39,7 @@ Keystorm is a demonstration. It has **not** been checked by an independent secur
 
 ## Privacy requirements
 
+- Supabase could offer tables directly to browsers. This shop does not use that, and every table is closed for all roles except the one of the API (row level security).
 - We store only a name, an email address, a hashed password, the cart and the demo orders.
 - There is no tracking, advertising or analytics. The two cookies are necessary for the login and for form protection.
 - The web server in our Docker image does not write an access log. The hosting companies may keep their own logs.
@@ -67,7 +68,7 @@ A self-check is not an independent review, because the author easily misses thei
 
 ## Outstanding security concerns
 
-1. The independent review that the assignment requires before deployment is still open.
+1. The assignment asks for an independent review before deployment. It is still open. On 27 December 2026 the project owner decided to put the demo online without waiting for it, because it only has fictional products, payments and keys.
 2. The production settings (HTTPS, cookies, headers, limits behind the proxies) can only be checked on the real website.
 
 No critical problem is known at this moment. That does not prove that there is none.

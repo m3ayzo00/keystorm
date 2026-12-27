@@ -1,4 +1,4 @@
-# The API on Render's free plan. The database is a free Neon project, see docs/DEPLOYMENT.md.
+# The API on Render's free plan. The database is a free Supabase project, see docs/DEPLOYMENT.md.
 services:
   - type: web
     name: keystorm-api
@@ -7,15 +7,16 @@ services:
     region: frankfurt
     rootDir: backend
     healthCheckPath: /up
-    # GitHub Actions starts a deployment, and only after every check has passed.
-    autoDeployTrigger: 'off'
+    # Render waits for GitHub Actions and only deploys when every check has passed.
+    autoDeployTrigger: checksPass
     envVars:
       - { key: APP_NAME, value: Keystorm }
       - { key: APP_ENV, value: production }
       - { key: APP_DEBUG, value: 'false' }
+      # Render makes this secret itself, once. Nobody has to see or copy it.
+      - { key: APP_KEY, generateValue: true }
+      - { key: FRONTEND_URL, value: https://keystorm-ten.vercel.app }
       # "sync: false" means: Render asks for the value, it is never stored in the repository.
-      - { key: APP_KEY, sync: false }
-      - { key: FRONTEND_URL, sync: false }
       - { key: DB_URL, sync: false }
       - { key: DB_CONNECTION, value: pgsql }
       - { key: DB_SSLMODE, value: require }

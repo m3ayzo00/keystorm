@@ -2,6 +2,12 @@
 # Prepares the database and starts the web server. Safe to run again: nothing is deleted or seeded twice.
 set -e
 
+# Render generates a random key without the "base64:" in front that Laravel expects.
+case "$APP_KEY" in
+    base64:* | '') ;;
+    *) export APP_KEY="base64:$APP_KEY" ;;
+esac
+
 php artisan config:cache
 php artisan route:cache
 php artisan migrate --force

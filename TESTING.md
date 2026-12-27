@@ -33,12 +33,12 @@ Last complete run: 27 December 2026.
 
 | Check | Result |
 |---|---|
-| Backend | **86 of 86 passed**, 396 assertions |
+| Backend | **87 of 87 passed**, 397 assertions |
 | Storefront | **58 of 58 passed** |
 | Browser (desktop and phone, with tablet widths) | **35 of 35 passed** |
 | Pint, PHPStan, TypeScript, ESLint, production build | No errors |
 | `composer audit`, `npm audit` | No known problems |
-| GitHub Actions | **Not run yet**, there is no GitHub repository yet |
+| GitHub Actions | See the *Actions* page of the repository for every run. The first run failed on one storefront test, see below |
 | Tests on the public website | **Not possible yet**, it is not deployed |
 
 The complete output with every test name is in [docs/TEST_RESULTS.md](docs/TEST_RESULTS.md).
@@ -49,6 +49,7 @@ The complete output with every test name is in [docs/TEST_RESULTS.md](docs/TEST_
 - The description list on the product page was built in a way that screen readers could misread.
 - On a phone the filter ticks could jump back for a moment.
 - On a small phone the header was wider than the screen.
+- After logging out, the login page could open instead of the homepage. Only GitHub's slower computer showed this. The test now catches it everywhere.
 
 ## Test cases
 
@@ -68,6 +69,7 @@ The complete output with every test name is in [docs/TEST_RESULTS.md](docs/TEST_
 | Duplicates | Double click; the same request five times at once; connection drops | One order |
 | Last keys | Four customers buy at the same moment | No key is sold twice, the others get a message |
 | Orders | Own order, order of somebody else, old order after a product changed | Shown; 404; unchanged |
+| Database | Other database roles, such as Supabase's public one | Every table is closed |
 | Keys | Public pages and order list | Contain no keys |
 | Problems | API error, slow connection, expired session, missing picture | Message with "Try again"; loading shapes; login; neutral cover |
 | Layout | 9 public pages and the customer pages on desktop, tablet and phone | No sideways scrolling, no axe errors |
@@ -92,4 +94,3 @@ To be done by a person:
 - The browser tests only use Chromium.
 - axe finds only a part of all accessibility problems.
 - There are no load tests with many visitors.
-- The API image was built in an environment that could not reach the Debian package server. For that test the PostgreSQL library came from another official image. The `apt-get` line in `backend/Dockerfile` itself has therefore not run yet. The GitHub workflow builds the unchanged file.
