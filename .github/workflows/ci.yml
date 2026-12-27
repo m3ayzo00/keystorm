@@ -90,10 +90,17 @@ jobs:
           name: playwright-report
           path: e2e/playwright-report
 
+  image:
+    name: Docker image of the API
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: docker build backend
+
   deploy:
     name: Deploy
     # "needs" is the safety gate: one failed check and this job does not start.
-    needs: [backend, frontend, e2e]
+    needs: [backend, frontend, e2e, image]
     if: github.ref == 'refs/heads/main' && github.event_name == 'push'
     runs-on: ubuntu-latest
     env:
