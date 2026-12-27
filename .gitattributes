@@ -1,0 +1,4 @@
+# The same line endings everywhere. Scripts in Docker break with Windows line endings.
+* text=auto eol=lf
+*.webp binary
+*.jpg binary

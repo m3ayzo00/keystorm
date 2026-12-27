@@ -56,7 +56,7 @@ Claude found an earlier project of hamza on the Desktop, called "eneba web", and
 
 **Claude:** Starting from scratch it is. I'll write a completely new app into "eneba Assignment" and leave "eneba web" as it is.
 
-## 17:35 to 18:30, the work
+## 17:35 to 18:20, the work
 
 | Phase | What Claude did | Problems and how they were solved |
 |---|---|---|
