@@ -1805,3 +1805,57 @@ I'm now restarting the API to confirm that orders stay saved, and adding the add
 
 After 15 quiet minutes the free API goes to sleep, so the first visit can take about a minute. Open the site shortly before you show it to anyone.
 ```
+
+## 19:25:26 · Claude
+
+*Project chat*
+
+```text
+Your shop is online: **https://keystorm-ten.vercel.app**
+
+The full purchase passed on the live site, from search and sign-up to payment, the demo key and order history. I'm still confirming that orders survive a restart.
+
+The free API sleeps after 15 quiet minutes, so the first visit can take about a minute. Open the site shortly before you show it to anyone.
+```
+
+## 19:26:47 · Claude, checklist
+
+*Marketplace thread*
+
+```text
+Putting the shop online with Vercel, Render and Supabase
+
+✓ Create the database at Supabase (Frankfurt, free)
+✓ Build and start the API at Render, with every table closed to outsiders
+✓ Build the website at Vercel
+✓ Test the public website: complete purchase, account, orders, and an order that is still there after a restart
+✓ Add the address and the newest messages to the documents
+✱ GitHub's checks for this last version
+```
+
+## 19:31:19 · hamza
+
+*Project chat*
+
+```text
+Deliverables (no evaluation without the following):
+o Github link(s) to the project
+o Public URL where the app is deployed on a free-tier service (for example Render or
+Vercel)
+```
+
+## 19:31:26 · Claude
+
+*Project chat*
+
+```text
+You have both, ready to copy into your submission:
+
+- **GitHub:** https://github.com/m3ayzo00/keystorm
+- **Live app:** https://keystorm-ten.vercel.app
+- **AI conversation, also required:** https://github.com/m3ayzo00/keystorm/blob/main/AI_CONVERSATION_LOG.md
+
+Orders also survived a restart of the API. GitHub's automatic checks on the last update, which only touched the documents, were still running when I last looked.
+
+Before you submit, open the GitHub link in a private browser window to confirm that Eneba can see it without signing in.
+```
