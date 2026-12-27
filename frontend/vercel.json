@@ -5,9 +5,9 @@
   "outputDirectory": "dist",
   "git": { "deploymentEnabled": false },
   "rewrites": [
-    { "source": "/api/:path*", "destination": "https://keystorm-api.onrender.com/api/:path*" },
-    { "source": "/sanctum/:path*", "destination": "https://keystorm-api.onrender.com/sanctum/:path*" },
-    { "source": "/media/:path*", "destination": "https://keystorm-api.onrender.com/media/:path*" },
+    { "source": "/api/:path*", "destination": "https://keystorm-api-lr4s.onrender.com/api/:path*" },
+    { "source": "/sanctum/:path*", "destination": "https://keystorm-api-lr4s.onrender.com/sanctum/:path*" },
+    { "source": "/media/:path*", "destination": "https://keystorm-api-lr4s.onrender.com/media/:path*" },
     { "source": "/(.*)", "destination": "/index.html" }
   ],
   "headers": [

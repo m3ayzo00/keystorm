@@ -28,7 +28,7 @@ Read [SECURITY.md](../SECURITY.md) first. The assignment asks for an independent
 
 1. **Supabase:** create a project in Frankfurt (`eu-central-1`) and let it generate the password. Switch the **Data API** off, this shop does not use it. Click *Connect* and copy the address of the **Session pooler**. The "direct connection" does not work, because it needs IPv6 and Render has no outgoing IPv6.
 2. **Vercel:** create a project from this repository with `frontend` as the root directory. If its address is not `https://keystorm-ten.vercel.app`, change `FRONTEND_URL` in `render.yaml`.
-3. **Render:** choose *New > Blueprint* and this repository. It reads `render.yaml` and asks for one secret, `DB_URL`: the Supabase address with the password in it. Render makes the `APP_KEY` itself. Do not change it later, because without it the demo keys cannot be read any more. If the address of the API is not `https://keystorm-api.onrender.com`, change it in `frontend/vercel.json`.
+3. **Render:** choose *New > Blueprint* and this repository. It reads `render.yaml` and asks for one secret, `DB_URL`: the Supabase address with the password in it. Render makes the `APP_KEY` itself. Do not change it later, because without it the demo keys cannot be read any more. If the address of the API is not `https://keystorm-api-lr4s.onrender.com`, change it in `frontend/vercel.json`.
 4. **GitHub secrets**, only for automatic deployments of the storefront: `VERCEL_TOKEN`, `VERCEL_ORG_ID`, `VERCEL_PROJECT_ID`.
 5. **Check it:** open the website, register, buy something, look at the order and log out.
 
