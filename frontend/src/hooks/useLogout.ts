@@ -9,7 +9,9 @@ export function useLogout() {
 
   return useMutation({
     mutationFn: async () => {
-      await navigate('/') // leave the protected page first
+      // Leave the protected page first. flushSync waits until the homepage is really on the screen,
+      // otherwise the protected page could still notice the logout and send the visitor to the login page.
+      await navigate('/', { flushSync: true })
       await logout()
     },
     onSuccess: () => toast.success('You are logged out'),

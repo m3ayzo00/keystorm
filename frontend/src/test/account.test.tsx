@@ -1,6 +1,6 @@
 import { screen, waitFor, within } from '@testing-library/react'
 import { http, HttpResponse } from 'msw'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import { fail, server } from './server'
 import { ada, shop } from './shop'
 import { visit } from './visit'
@@ -80,8 +80,18 @@ describe('protected pages', () => {
   it('logs out and goes home', async () => {
     shop.user = ada
     const { user, address } = visit('/account')
-    await user.click(await screen.findByRole('button', { name: 'Log out' }))
+    const button = await screen.findByRole('button', { name: 'Log out' })
+    // The protected page must be gone before the logout request leaves, or it would open the login page.
+    let accountPageStillOpen: boolean | undefined
+    const realFetch = window.fetch
+    const spy = vi.spyOn(window, 'fetch').mockImplementation((...request) => {
+      if (String(request[0]).endsWith('/logout')) accountPageStillOpen = screen.queryByText('Customer since') !== null
+      return realFetch(...request)
+    })
+    await user.click(button)
     expect(await screen.findByText('You are logged out')).toBeInTheDocument()
+    spy.mockRestore()
+    expect(accountPageStillOpen).toBe(false)
     expect(address()).toBe('/')
     expect(await screen.findByRole('link', { name: 'Register' })).toBeInTheDocument()
   })

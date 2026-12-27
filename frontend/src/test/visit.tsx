@@ -1,6 +1,7 @@
 import { QueryClientProvider } from '@tanstack/react-query'
 import { render } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
+import { flushSync } from 'react-dom'
 import { createMemoryRouter, RouterProvider } from 'react-router'
 import { AuthProvider } from '../context/AuthContext'
 import { routes } from '../routes/routes'
@@ -15,7 +16,7 @@ export function visit(path: string) {
   render(
     <QueryClientProvider client={client}>
       <AuthProvider>
-        <RouterProvider router={router} />
+        <RouterProvider router={router} flushSync={(update) => void flushSync(update)} />
       </AuthProvider>
     </QueryClientProvider>,
   )
