@@ -155,12 +155,12 @@ function Facts({ product }: { product: ProductDetail }) {
 
 function Fact({ icon, label, children }: { icon: ReactNode; label: string; children: ReactNode }) {
   return (
-    <div className="flex gap-3">
-      <span className="grid size-10 shrink-0 place-items-center rounded-control bg-panel text-mint">{icon}</span>
-      <div className="min-w-0">
-        <dt className="text-sm text-muted">{label}</dt>
-        <dd className="font-semibold">{children}</dd>
-      </div>
+    <div className="relative min-h-10 pl-13">
+      <dt className="text-sm text-muted">
+        <span className="absolute top-0 left-0 grid size-10 place-items-center rounded-control bg-panel text-mint">{icon}</span>
+        {label}
+      </dt>
+      <dd className="font-semibold">{children}</dd>
     </div>
   )
 }

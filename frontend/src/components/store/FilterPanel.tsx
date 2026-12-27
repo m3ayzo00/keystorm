@@ -56,9 +56,25 @@ export function FilterPanel({ filters, onChange }: Props) {
 }
 
 function Checkbox({ label, amount, checked, onChange }: { label: string; amount?: number; checked: boolean; onChange: () => void }) {
+  // The real state is in the address, which follows a moment later. This shows the tick right away.
+  const [shown, setShown] = useState(checked)
+  const [known, setKnown] = useState(checked)
+  if (checked !== known) {
+    setKnown(checked)
+    setShown(checked)
+  }
+
   return (
     <label className="flex min-h-10 cursor-pointer items-center gap-3 rounded-md text-muted hover:text-ink has-checked:text-ink">
-      <input type="checkbox" checked={checked} onChange={onChange} className="size-5 shrink-0 cursor-pointer accent-mint" />
+      <input
+        type="checkbox"
+        checked={shown}
+        onChange={() => {
+          setShown(!shown)
+          onChange()
+        }}
+        className="size-5 shrink-0 cursor-pointer accent-mint"
+      />
       <span className="grow">{label}</span>
       {amount !== undefined && (
         <span aria-hidden className="text-sm text-muted">

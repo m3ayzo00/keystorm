@@ -78,12 +78,12 @@ class CheckoutService
 
                 if ($paid) {
                     $this->allocateKeys($orderItem, $offer);
-                    Product::query()->whereKey($offer->product_id)->increment('units_sold', $item->quantity);
                 }
             }
 
             // After a failed payment the cart stays, so the customer can try again.
             if ($paid) {
+                $this->countSales($order);
                 $cart->items()->delete();
             }
 
@@ -143,6 +143,16 @@ class CheckoutService
             'unit_price_cents' => $offer->price_cents,
             'quantity' => $quantity,
         ]);
+    }
+
+    /** Also in a fixed order (by product), for the same reason as the offers. */
+    private function countSales(Order $order): void
+    {
+        $sales = $order->items()->groupBy('product_id')->orderBy('product_id')->selectRaw('product_id, sum(quantity) as sold')->pluck('sold', 'product_id');
+
+        foreach ($sales as $productId => $sold) {
+            Product::query()->whereKey($productId)->increment('units_sold', (int) $sold);
+        }
     }
 
     private function allocateKeys(OrderItem $orderItem, Offer $offer): void
